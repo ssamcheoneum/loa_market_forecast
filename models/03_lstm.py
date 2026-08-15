@@ -53,6 +53,20 @@ N_LAG_STEPS = N_LAGS
 MODEL_KEY = "lstm"
 DEVICE    = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+# Seed every RNG that touches training: weight initialisation and any
+# stochastic op inside torch. Without this the reported metrics drift on every
+# run — 02_random_forest.py pins random_state=42 for the same reason, and the
+# numbers quoted in README.md would otherwise not match a fresh run.
+SEED = 42
+
+
+def _seed_everything(seed: int = SEED) -> None:
+    """Make a run reproducible on CPU and, when present, CUDA."""
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
 
 # ── Model ─────────────────────────────────────────────────────────────────────
 class LSTMRegressor(nn.Module):
@@ -335,6 +349,10 @@ def run() -> None:
         test_loader  = _make_loader(X_test_np,  y_test_np)
 
         # ── 3. Instantiate a fresh model for each item ─────────────────────────
+        #    Re-seed per item so each item's result is independent of how many
+        #    items were trained before it — otherwise adding or removing an item
+        #    would silently change every subsequent item's numbers.
+        _seed_everything()
         model = LSTMRegressor(
             input_size=1,
             hidden_size=HIDDEN_SIZE,

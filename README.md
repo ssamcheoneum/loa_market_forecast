@@ -149,10 +149,49 @@ N_LAGS=24 python models/04_lightgbm.py
 | | RMSE / R² | RMSE / R² | RMSE / R² |
 | Linear Regression | 123.28 / −1.154 | 133.20 / −8.677 | 8114.08 / −0.734 |
 | Random Forest | 114.40 / −0.855 | 51.41 / −0.442 | 6855.39 / −0.238 |
-| LSTM | 115.54 / −0.892 | 51.18 / −0.428 | 7837.51 / −0.618 |
+| LSTM | 115.76 / −0.899 | 52.56 / −0.507 | 7866.21 / −0.630 |
 | **LightGBM** | **114.36 / −0.853** | **43.90 / −0.051** | **6747.65 / −0.199** |
 
-전체 수치는 [`results/metrics.json`](results/metrics.json), 그래프는 [`results/plots/`](results/plots)에 있습니다.
+모든 수치는 재현 가능합니다. 랜덤포레스트는 `random_state=42`, LSTM은 `SEED=42`로
+고정되어 있으며, 나머지 두 모델은 결정론적입니다.
+
+전체 수치는 [`results/metrics.json`](results/metrics.json)에 있습니다.
+
+### 최고 성능 모델 (LightGBM) — 실측 vs 예측
+
+![LightGBM · 운명의 파괴석 결정](results/plots/lightgbm_%EC%9A%B4%EB%AA%85%EC%9D%98_%ED%8C%8C%EA%B4%B4%EC%84%9D_%EA%B2%B0%EC%A0%95.png)
+
+![LightGBM · 유물 원한 각인서](results/plots/lightgbm_%EC%9C%A0%EB%AC%BC_%EC%9B%90%ED%95%9C_%EA%B0%81%EC%9D%B8%EC%84%9C.png)
+
+![LightGBM · 명인의 쫄깃한 꼬치구이](results/plots/lightgbm_%EB%AA%85%EC%9D%B8%EC%9D%98_%EC%AB%84%EA%B9%83%ED%95%9C_%EA%BC%AC%EC%B9%98%EA%B5%AC%EC%9D%B4.png)
+
+RMSE 기준 최고 성능인데도 예측선(주황 점선)이 거의 수평입니다. 트리 기반 모델은
+학습 구간에서 본 값의 범위를 **외삽할 수 없어서**, 테스트 구간의 하락 추세를 따라가지 못하고
+학습 구간 평균 부근에 머무릅니다. 표본 부족 문제가 그래프로 드러나는 지점입니다.
+
+### 동일 아이템에 대한 4개 모델 비교 (유물 원한 각인서)
+
+| Linear Regression | Random Forest |
+|---|---|
+| ![Linear](results/plots/linear_regression_%EC%9C%A0%EB%AC%BC_%EC%9B%90%ED%95%9C_%EA%B0%81%EC%9D%B8%EC%84%9C.png) | ![RF](results/plots/random_forest_%EC%9C%A0%EB%AC%BC_%EC%9B%90%ED%95%9C_%EA%B0%81%EC%9D%B8%EC%84%9C.png) |
+| **LSTM** | **LightGBM** |
+| ![LSTM](results/plots/lstm_%EC%9C%A0%EB%AC%BC_%EC%9B%90%ED%95%9C_%EA%B0%81%EC%9D%B8%EC%84%9C.png) | ![LightGBM](results/plots/lightgbm_%EC%9C%A0%EB%AC%BC_%EC%9B%90%ED%95%9C_%EA%B0%81%EC%9D%B8%EC%84%9C.png) |
+
+네 그래프의 실측선(파란색)은 모두 동일한 하락 추세입니다. 차이는 예측선(주황 점선)에 있습니다.
+
+- **Random Forest · LSTM · LightGBM** — 예측선이 사실상 수평입니다. 세 모델 모두 학습 구간
+  가격대(약 178,000–180,000골드) 근처에 머물며 하락을 전혀 반영하지 못합니다.
+- **Linear Regression** — 유일하게 예측선이 크게 움직이지만 방향이 틀렸습니다.
+  중반까지 169,000골드까지 급락시킨 뒤 다시 반등해, 실측가가 계속 떨어지는 구간에서
+  오히려 상승을 예측합니다. RMSE가 8,114로 가장 나쁜 이유입니다.
+
+즉 나머지 세 모델의 낮은 RMSE는 **"예측을 잘해서"가 아니라 "거의 움직이지 않아서"** 얻어진
+값입니다. 트리 기반 모델(RF·LightGBM)은 구조적으로 학습 구간 밖 값을 외삽할 수 없고,
+LSTM은 학습 표본 5–9개로는 추세를 학습할 수 없습니다.
+평탄한 예측이 안전해 보이는 것은 테스트 구간이 3점뿐이기 때문이며,
+실제 투자 판단에는 쓸 수 없는 수준입니다.
+
+나머지 12장 전체는 [`results/plots/`](results/plots)에서 볼 수 있습니다.
 
 ### 결과 해석 — R²가 모두 음수인 이유
 
