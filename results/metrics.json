@@ -1,0 +1,142 @@
+{
+  "linear_regression": {
+    "명인의 쫄깃한 꼬치구이": {
+      "rmse": 123.28457933611443,
+      "mae": 89.89504231619742,
+      "r2": -1.1540656890706766,
+      "train_rows": 5,
+      "test_rows": 2,
+      "n_lags": 6,
+      "target_col": "current_price"
+    },
+    "운명의 파괴석 결정": {
+      "rmse": 133.20296361417957,
+      "mae": 118.19554667239224,
+      "r2": -8.676843148733731,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price"
+    },
+    "유물 원한 각인서": {
+      "rmse": 8114.075992229866,
+      "mae": 7349.992959822576,
+      "r2": -0.7342545693496463,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price"
+    }
+  },
+  "random_forest": {
+    "명인의 쫄깃한 꼬치구이": {
+      "rmse": 114.39750215804543,
+      "mae": 83.58000000000004,
+      "r2": -0.8547035856009084,
+      "train_rows": 5,
+      "test_rows": 2,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "n_estimators": 100,
+      "max_depth": 5
+    },
+    "운명의 파괴석 결정": {
+      "rmse": 51.414549497199694,
+      "mae": 49.45666666666663,
+      "r2": -0.4417102836019864,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "n_estimators": 100,
+      "max_depth": 5
+    },
+    "유물 원한 각인서": {
+      "rmse": 6855.385706994657,
+      "mae": 4622.5199999999995,
+      "r2": -0.23793686245932966,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "n_estimators": 100,
+      "max_depth": 5
+    }
+  },
+  "lstm": {
+    "명인의 쫄깃한 꼬치구이": {
+      "rmse": 116.20138012169863,
+      "mae": 84.401611328125,
+      "r2": -0.9136565923690796,
+      "train_rows": 5,
+      "test_rows": 2,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "epochs": 50,
+      "hidden_size": 32,
+      "n_layers": 1
+    },
+    "운명의 파괴석 결정": {
+      "rmse": 53.55033545865399,
+      "mae": 50.1368408203125,
+      "r2": -0.5639768838882446,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "epochs": 50,
+      "hidden_size": 32,
+      "n_layers": 1
+    },
+    "유물 원한 각인서": {
+      "rmse": 7674.751592071238,
+      "mae": 5606.1875,
+      "r2": -0.5515414476394653,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "epochs": 50,
+      "hidden_size": 32,
+      "n_layers": 1
+    }
+  },
+  "lightgbm": {
+    "명인의 쫄깃한 꼬치구이": {
+      "rmse": 114.35803426082491,
+      "mae": 84.0,
+      "r2": -0.8534240362811796,
+      "train_rows": 5,
+      "test_rows": 2,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "n_estimators": 100,
+      "max_depth": 5,
+      "learning_rate": 0.05
+    },
+    "운명의 파괴석 결정": {
+      "rmse": 43.897608135295926,
+      "mae": 35.888888888888914,
+      "r2": -0.05096351957338441,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "n_estimators": 100,
+      "max_depth": 5,
+      "learning_rate": 0.05
+    },
+    "유물 원한 각인서": {
+      "rmse": 6747.65192996062,
+      "mae": 4944.518518518521,
+      "r2": -0.19933373492593098,
+      "train_rows": 9,
+      "test_rows": 3,
+      "n_lags": 6,
+      "target_col": "current_price",
+      "n_estimators": 100,
+      "max_depth": 5,
+      "learning_rate": 0.05
+    }
+  }
+}

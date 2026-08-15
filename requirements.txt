@@ -1,0 +1,18 @@
+# ─── Data collection (collect.py) ─────────────────────────────────────────────
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# ─── Shared pipeline (models/_shared.py) ──────────────────────────────────────
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+
+# ─── Model-specific ───────────────────────────────────────────────────────────
+lightgbm>=4.0.0        # models/04_lightgbm.py
+torch>=2.0.0           # models/03_lstm.py
+
+# ─── Notebook (LOSTARK_market_forecast.ipynb) ─────────────────────────────────
+# Install separately if you only want to run the .py pipeline:
+#   pip install jupyterlab
+jupyterlab>=4.0.0
